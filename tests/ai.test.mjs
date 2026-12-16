@@ -82,6 +82,26 @@ test("a depth-limited search says so, and its value is the store lead it can see
   assert.deepEqual(a.moves.map((e) => e.value), [0, 0, 1, 1, 1, 1]);
 });
 
+test("a value is called exact only when it is: cut-short searches that reuse remembered positions never claim it wrongly", () => {
+  let claimed = 0;
+  for (const [pits, stones] of [[4, 2], [3, 3]]) {
+    const opt = { pits, stones, emptyCapture: false, leftover: "owner" }, memo = new Map(), S = makeSearcher(opt, 16), r = rng(11 + pits * 7 + stones);
+    for (let g = 0; g < 8; g++) {
+      let s = newGame(opt, g % 2);
+      for (let k = 0; k < g % 4 && !s.over; k++) { const mv = legalMoves(s); s = play(s, mv[Math.floor(r() * mv.length)]).s; }
+      if (s.over) continue;
+      const want = exactMoves(s, memo), top = Math.max(...want.map((x) => x.value));
+      for (let d = 1; d <= 10; d++) {
+        // the same searcher is used again and again, as on the site, so estimates from earlier searches are in its memory
+        for (const e of S.analyse(s, { maxDepth: d }).moves) if (e.proven) { claimed++; assert.equal(e.value, want.find((x) => x.move === e.move).value, `${pits},${stones} game ${g} depth ${d} pit ${e.move}`); }
+        const t = S.think(s, { maxDepth: d });
+        if (t.proven) { claimed++; assert.equal(t.value, top, `${pits},${stones} game ${g} depth ${d}`); }
+      }
+    }
+  }
+  assert.ok(claimed > 0);
+});
+
 test("end of the game: a 6-pit position with few stones is proven, and matches the plain full search", () => {
   const opt = { pits: 6, stones: 4, emptyCapture: false, leftover: "owner" };
   const s = { v: 1, opt, b: [0, 2, 0, 1, 0, 3, 19, 1, 0, 2, 0, 0, 1, 19], turn: 0, over: false };

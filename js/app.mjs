@@ -206,7 +206,7 @@ function showResults() {
   const reviews = sides.map((p) => {
     const r = review(p);
     if (!r.moves || r.missed === r.moves) return "";
-    const head = `<div class="big">${sides.length > 1 ? esc(G.names[p]) + ": " : ""}${r.exact ? "" : "about "}${r.lost} stone${r.lost === 1 ? "" : "s"} given up <button class="q" data-pop="For each of your moves: the value of the best pit minus the value of the pit you played, added up. Values are the top computer's, from the time you moved. 'Exact' means it had searched to the end of the game." aria-label="What is this?">?</button></div>`;
+    const head = `<div class="big">${sides.length > 1 ? esc(G.names[p]) + ": " : ""}${r.exact ? "" : sides.length > 1 ? "about " : "About "}${r.lost} stone${r.lost === 1 ? "" : "s"} given up <button class="q" data-pop="For each of your moves: the value of the best pit minus the value of the pit you played, added up. Values are the top computer's, from the time you moved. 'Exact' means it had searched to the end of the game." aria-label="What is this?">?</button></div>`;
     const worst = r.worst.map((x) => `<div class="w"><span>Move ${x.n}: pit ${x.m + 1} (${signed(x.v)}). Best was pit ${x.bm + 1} (${signed(x.bv)}). <span class="muted">${x.sure ? "Exact" : "Estimate, " + x.d + " ahead"}</span></span><i class="cost">−${x.cost}</i></div>`).join("");
     const miss = r.missed ? `<div class="muted">${r.missed} move${r.missed === 1 ? "" : "s"} not checked (played before the numbers were ready).</div>` : "";
     return `<div class="given">${head}${worst || '<div class="muted">No move cost anything.</div>'}${miss}</div>`;
@@ -331,7 +331,7 @@ function renderComputers() {
       ${six.map((r) => `<tr><td>${r.stones} stone${r.stones === 1 ? "" : "s"}</td><td class="${r.usual.value == null ? "no" : "ok"}">${r.usual.value == null ? "not finished" : val(r.usual)}</td><td>${{ 4: "first wins by 8", 5: "first wins by 10", 6: "first wins" }[r.stones] || ""}</td></tr>`).join("")}
       </tbody></table><span class="muted small">Rules as played here (a capture needs stones opposite). "Not finished": ${SOLVED.seconds} seconds was not enough.</span></div>`;
   }
-  $("#v-computers").innerHTML = `<div class="page"><div class="two">${levels}${depth}${solved}</div></div>`;
+  $("#v-computers").innerHTML = `<div class="page wide"><div class="two">${levels}${depth}${solved}</div></div>`;
 }
 
 // ------------------------------------------------------------------ settings

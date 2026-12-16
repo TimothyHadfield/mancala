@@ -130,6 +130,7 @@ nav.tabs .brand { display: none; }
 
 /* ------------------------------------------------ pages (Computers, Settings) */
 .page { width: 100%; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; min-height: 0; flex: 1; overflow-y: auto; }
+.page.wide { max-width: 1280px; }
 .page h2 { margin: 0; font-size: 17px; }
 table.nums { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13.5px; }
 table.nums th, table.nums td { padding: 5px 6px; text-align: right; border-bottom: 1px solid #222838; white-space: nowrap; }

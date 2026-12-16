@@ -1,6 +1,6 @@
 // Written by tests/arena.mjs. Never edit by hand.
 export const STRENGTH = {
- "date": "2026-12-16",
+ "date": "2026-12-15",
  "stones": 4,
  "openings": 50,
  "expertNodes": 50000,
@@ -68,9 +68,9 @@ export const STRENGTH = {
  },
  "bench": {
   "ms": 1000,
-  "depth": 19,
-  "nodes": 1421312,
-  "perSecond": 1419892
+  "depth": 18,
+  "nodes": 1245184,
+  "perSecond": 1243940
  },
  "exact": [
   {
@@ -149,27 +149,39 @@ export const STRENGTH = {
    "left": 30,
    "n": 6,
    "proven": 0,
-   "depth": 21.5
+   "depth": 21.7
   },
   {
    "left": 32,
    "n": 6,
    "proven": 2,
-   "depth": 24.8
+   "depth": 25.3
   },
   {
    "left": 34,
    "n": 6,
    "proven": 0,
-   "depth": 20.7
+   "depth": 20.3
   },
   {
    "left": 36,
    "n": 6,
+   "proven": 1,
+   "depth": 22.7
+  },
+  {
+   "left": 38,
+   "n": 6,
    "proven": 0,
-   "depth": 19.7
+   "depth": 18.8
+  },
+  {
+   "left": 40,
+   "n": 6,
+   "proven": 0,
+   "depth": 16.5
   }
  ],
  "exactFrom": 22,
- "seconds": 186
+ "seconds": 187
 };
