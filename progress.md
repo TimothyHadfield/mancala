@@ -31,6 +31,7 @@ Kalah (6 pits a side) against four measured computers, with every pit's value sh
 ## NOT verified
 - A real iPhone. Only the headless phone-size browser.
 - Search speed on a phone: depth and the "exact from 22 stones" figure are laptop numbers.
+- **2026-12-30: profile kit 2.4.1** (build 4): the phone's Back closes My stats and Rules instead of leaving the site (`Profile.backStep` in `openSheet`/`closeSheet`). Games between friends aren't wired here, so that part of the kit stays off.
 - **2026-12-30: game-pwa kit 1.5.0** (build 3): the "New version" check no longer fires on a deploy that didn't happen. A newer server date is only a hint now; the live files must really differ (`js/pwa.js`, `sw.js`, `tools/pwa-check.mjs` copied unchanged).
 - `tools/pwa-check.mjs` was not run: offline use and the update prompt are untested.
 - Sound and haptics.

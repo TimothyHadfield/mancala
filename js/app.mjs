@@ -353,13 +353,15 @@ function renderSettings() {
 }
 
 // ------------------------------------------------------------------ sheets, pop-ups
+let sheetDone = null;   // the phone's Back closes the sheet (profile kit's backStep)
 function openSheet(html) {
   closeSheet();
   const b = document.createElement("div"); b.className = "sheet-back"; b.innerHTML = `<div class="bsheet" role="dialog" aria-modal="true">${html}</div>`;
   b.addEventListener("click", (e) => { if (e.target === b) closeSheet(); });
   document.body.appendChild(b);
+  if (Profile && Profile.backStep) sheetDone = Profile.backStep(closeSheet);
 }
-function closeSheet() { const b = $(".sheet-back"); if (b) b.remove(); }
+function closeSheet() { const b = $(".sheet-back"); if (b) b.remove(); if (sheetDone) { const d = sheetDone; sheetDone = null; d(); } }
 let popEl = null;
 function closePop() { if (popEl) { popEl.remove(); popEl = null; } }
 function openPop(btn, text) {
