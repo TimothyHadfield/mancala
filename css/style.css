@@ -181,3 +181,10 @@ table.nums td.ok { color: var(--good); } table.nums td.no { color: var(--muted);
 }
 @media (max-width: 360px) { .pit .cnt { font-size: 21px; } .prow { gap: 4px; } .board { padding: 7px; } }
 @media (prefers-reduced-motion: reduce) { .pit.hit, .store.hit { animation: none; } }
+/* the game's icon at the top left: opens the menu of all games (on a laptop the tab bar has it) */
+.hub { position: relative; flex: none; display: block; width: 26px; height: 26px; }
+.hub img, .hero .hub img { display: block; width: 26px; height: 26px; border-radius: 6px; }
+.hub::after { content: ""; position: absolute; inset: -8px -10px -8px -8px; }
+.hero { position: relative; } .hero .hub { position: absolute; left: 0; top: 50%; margin-top: -13px; }
+@media (max-width: 899px) { .hero > img { display: none; } }
+@media (min-width: 900px) { .hub { display: none; } }

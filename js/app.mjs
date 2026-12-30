@@ -227,7 +227,7 @@ function levelBlurb() {
 function renderSetup() {
   const comp = settings.mode === "computer";
   $("#v-play").innerHTML = `<div class="setup">
-    <div class="hero"><img src="icon.svg" alt=""><h1>Mancala</h1></div>
+    <div class="hero"><a class="hub" href="../" aria-label="All games"><img src="icon.svg" alt=""></a><img src="icon.svg" alt=""><h1>Mancala</h1></div>
     <div class="seg"><button data-set="mode" data-v="computer" aria-pressed="${comp}">Vs computer</button><button data-set="mode" data-v="friends" aria-pressed="${!comp}">2 players</button></div>
     ${comp ? `<div class="lbl-row"><span class="label">Computer plays</span><button class="q" data-pop="${esc(levelBlurb())}" aria-label="How strong are they?">?</button></div>
     <div class="seg">${LEVELS.map((l) => `<button data-set="level" data-v="${l.id}" aria-pressed="${settings.level === l.id}">${l.name}</button>`).join("")}</div>
@@ -291,7 +291,7 @@ function renderGame() {
   const v = $("#v-play"); if (!G) return renderSetup();
   logSync();
   v.innerHTML = `<div class="game">
-    <div class="topbar"><span class="phase${humanTurn() && !thinking ? " me" : ""}">${phaseText()}</span><span id="chalMark">${isChal() ? Profile.markHTML("g") : ""}</span><button class="q" data-act="rules" aria-label="Rules">?</button></div>
+    <div class="topbar"><a class="hub" href="../" aria-label="All games"><img src="icon.svg" alt=""></a><span class="phase${humanTurn() && !thinking ? " me" : ""}">${phaseText()}</span><span id="chalMark">${isChal() ? Profile.markHTML("g") : ""}</span><button class="q" data-act="rules" aria-label="Rules">?</button></div>
     <div class="board" data-act="board">${boardHTML()}</div>
     <div class="under">${underHTML()}</div>
   </div>`;
