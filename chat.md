@@ -8,3 +8,5 @@
 - Research (a helper agent opened the sources): the 2000 paper's rules capture even when the pit opposite is empty, the opposite of the usual written rule; the "win by 8" figure for the default game is only recorded second hand. Details in `docs/ai-strength.md`.
 - Cut for time: online friend rooms, undo, name entry for two players, a longer solver run to prove the default game's result.
 - Decisions left for Tim are listed in `progress.md`.
+
+## 2027-01-01, kit rollout, build 8 (builder): profile 2.5.2 and fx 1.0.4 swapped in; 22 unit tests pass, page and My stats open without errors at 393 and 1440 (headless).

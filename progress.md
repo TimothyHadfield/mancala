@@ -4,7 +4,8 @@
 Kalah (6 pits a side) against four measured computers, with every pit's value shown while you play. Built in one session on 2026-12-15 by one builder in the new-games wave.
 
 - **Live:** https://timothyhadfield.github.io/mancala/ (repo TimothyHadfield/mancala, Pages from main / root)
-- **Live code commit:** 51904b9, build 2 (`data-version="2"` in index.html). A handoff-files commit follows it.
+- **2027-01-01, build 8:** kits only, files swapped: profile 2.5.2, fx 1.0.4. Nothing in the game changed.
+- **First live code commit:** 51904b9, build 2 (`data-version="2"` in index.html). A handoff-files commit follows it.
 - Tim's intent: `direction.md`. Rules and sources: `docs/rules-check.md`. Computer strength and sources: `docs/ai-strength.md`.
 - Not on the Hub yet: the manager adds the card.
 
